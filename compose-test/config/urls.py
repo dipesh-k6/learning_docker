@@ -27,7 +27,8 @@ from django.http import HttpResponse
 urlpatterns = [
     path('admin/', admin.site.urls),
     # path('', caching_test),
-    path('cache/', include('test.urls'))
+    path('redis_test/', include('test.urls')),
+    path('catalog/', include('catalog.urls')),
 ]
 
 # django debug tooolbar
