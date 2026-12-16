@@ -28,7 +28,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # path('', caching_test),
     path('redis_test/', include('test.urls')),
-    path('catalog/', include('catalog.urls')),
+    path('services/', include('catalog.urls')),
 ]
 
 # django debug tooolbar
