@@ -32,6 +32,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'debug_toolbar',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -43,7 +44,15 @@ INSTALLED_APPS = [
     'catalog',
 ]
 
+# For debug toolbar
+import socket
+host, _, ips = socket.gethostbyname_ex(socket.gethostname())
+INTERNAL_IPS = [
+    "127.0.0.1",
+]+ [ip.rsplit(".",1)[0] + ".1" for ip in ips]
+
 MIDDLEWARE = [
+    "debug_toolbar.middleware.DebugToolbarMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',

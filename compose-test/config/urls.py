@@ -16,19 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from django.core.cache import cache
-from django.http import HttpResponse
-
-# def caching_test(request):
-#     # cache.set("mobile:likes", 0)
-#     cache.incr("mobile:likes")
-#     return HttpResponse(f"likes of mobile: {cache.get("mobile:likes")}")
+from debug_toolbar.toolbar import debug_toolbar_urls
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     # path('', caching_test),
     path('redis_test/', include('test.urls')),
     path('services/', include('catalog.urls')),
-]
+] + debug_toolbar_urls()
 
 # django debug tooolbar
