@@ -3,8 +3,7 @@ from django.core.cache import cache
 from django.views import View
 from django.http import HttpResponse
 from .models import Service
-
-CACHE_KEY = "services:all"
+from .constants import CACHE_KEY
 
 class Service_List(View):
 
@@ -23,7 +22,7 @@ class Service_List(View):
         if services is None:
             print("cache MISS: reading from the database")
             services = list(Service.objects.values("name", "price"))
-            cache.set(CACHE_KEY, services, timeout=60)
+            cache.set(CACHE_KEY, services, timeout=120)
         else:
             print("cache HIT: no database query")
 
