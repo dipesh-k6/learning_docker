@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'test.apps.TestConfig',
     'shop',
     'catalog',
+    'users',
 ]
 
 # For debug toolbar
