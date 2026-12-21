@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Profiles | Profile manager{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Profiles</h1>
+        <p class="text-secondary mb-0">Create and manage profile details.</p>
+    </div>
+    <a class="btn btn-primary" href="#create-profile">Add profile</a>
+</div>
+
+<section class="card shadow-sm mb-4" id="create-profile">
+    <div class="card-header bg-white">
+        <h2 class="h5 mb-0">Create a profile</h2>
+    </div>
+    <div class="card-body">
+        <form method="post" action="{% url 'display_users_page' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="create">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="create-name">Name</label>
+                    <input class="form-control" id="create-name" name="name" maxlength="25" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="create-email">Email</label>
+                    <input class="form-control" id="create-email" name="email" type="email" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="create-age">Age</label>
+                    <input class="form-control" id="create-age" name="age" type="number" min="0" required>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label" for="create-address">Address</label>
+                    <input class="form-control" id="create-address" name="address" maxlength="255" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="create-image">Profile image <span class="text-secondary">(optional)</span></label>
+                    <input class="form-control" id="create-image" name="image" type="file" accept="image/*">
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary" type="submit">Create profile</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section aria-labelledby="profile-list-heading">
+    <h2 class="h5 mb-3" id="profile-list-heading">All profiles</h2>
+    {% if all_users %}
+        <div class="row g-3">
+            {% for profile in all_users %}
+                <div class="col-md-6 col-xl-4">
+                    <article class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                {% if profile.image %}
+                                    <img src="{{ profile.image.url }}" alt="Profile image for {{ profile.name }}" class="rounded-circle object-fit-cover" width="64" height="64">
+                                {% else %}
+                                    <div class="rounded-circle bg-secondary-subtle text-secondary d-flex align-items-center justify-content-center fw-semibold" style="width: 64px; height: 64px;" aria-hidden="true">
+                                        {{ profile.name|first|upper }}
+                                    </div>
+                                {% endif %}
+                                <div>
+                                    <h3 class="h6 mb-1">{{ profile.name }}</h3>
+                                    <a class="text-secondary text-decoration-none" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+                                </div>
+                            </div>
+                            <dl class="row small mb-3">
+                                <dt class="col-4">Age</dt>
+                                <dd class="col-8">{{ profile.age }}</dd>
+                                <dt class="col-4">Address</dt>
+                                <dd class="col-8 mb-0">{{ profile.address }}</dd>
+                            </dl>
+
+                            <details>
+                                <summary class="btn btn-sm btn-outline-secondary">Edit</summary>
+                                <form class="mt-3" method="post" action="{% url 'display_users_page' %}" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="update">
+                                    <input type="hidden" name="profile_id" value="{{ profile.pk }}">
+                                    <div class="mb-2">
+                                        <label class="form-label" for="name-{{ profile.pk }}">Name</label>
+                                        <input class="form-control form-control-sm" id="name-{{ profile.pk }}" name="name" value="{{ profile.name }}" maxlength="25" required>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label" for="email-{{ profile.pk }}">Email</label>
+                                        <input class="form-control form-control-sm" id="email-{{ profile.pk }}" name="email" type="email" value="{{ profile.email }}" required>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label" for="age-{{ profile.pk }}">Age</label>
+                                        <input class="form-control form-control-sm" id="age-{{ profile.pk }}" name="age" type="number" min="0" value="{{ profile.age }}" required>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label" for="address-{{ profile.pk }}">Address</label>
+                                        <input class="form-control form-control-sm" id="address-{{ profile.pk }}" name="address" value="{{ profile.address }}" maxlength="255" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" for="image-{{ profile.pk }}">Replace image</label>
+                                        <input class="form-control form-control-sm" id="image-{{ profile.pk }}" name="image" type="file" accept="image/*">
+                                    </div>
+                                    <button class="btn btn-sm btn-primary" type="submit">Save changes</button>
+                                </form>
+                            </details>
+
+                            <form class="mt-2" method="post" action="{% url 'display_users_page' %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="profile_id" value="{{ profile.pk }}">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-light border mb-0" role="status">No profiles yet. Use the form above to add one.</div>
+    {% endif %}
+</section>
+{% endblock %}
