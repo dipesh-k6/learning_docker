@@ -27,6 +27,7 @@ urlpatterns = [
     path("redis_test/", include("test.urls")),
     path("services/", include("catalog.urls")),
     path("users/", include("users.urls")),
+    path("query_test/", include("query_test.urls"))
 ] + debug_toolbar_urls()
 
 if settings.DEBUG:

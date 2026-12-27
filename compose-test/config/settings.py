@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "shop",
     "catalog",
     "users",
+    "query_test",
 ]
 
 # For debug toolbar

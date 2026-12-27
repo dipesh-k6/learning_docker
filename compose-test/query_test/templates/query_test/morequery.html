@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N+1 query</title>
+</head>
+<body>
+    <h3>without using query optimization - <a href="{% url 'less_query' %}">with optimization</a></h3>
+    <hr> <br>
+
+    <form method="POST" action="{% url 'more_query' %}">
+        {% csrf_token %}
+        <input type="hidden" name="load" value="Item">
+        <button type="submit">load items with category</button>
+    </form> <br>
+
+    <form method="POST" action="{% url 'more_query' %}">
+        {% csrf_token %}
+        <input type="hidden" name="load" value="Category">
+        <button type="submit">load category with items</button>
+    </form>
+
+    {% if items_with_category %}
+    {% for item in items_with_category %}
+    <p>{{item.name}} - {{item.category}}</p>
+    {% endfor %}
+
+    {% elif category_with_items %}
+        {% for category in category_with_items %}
+        <p><h4>{{category.name}}</h4>
+        <ul>
+            {% for item in category.items.all %}
+            <li>{{item}}</li>
+            {% endfor %}
+        </ul>
+        </p>
+        {% endfor %}
+
+    {% else %}
+    <p>load some data to view</p>
+    {% endif %}
+</body>
+</html>
